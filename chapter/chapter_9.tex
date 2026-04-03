@@ -1,0 +1,83 @@
+\chapter{System Workflow}
+
+The system workflow describes the step-by-step process through which the Online Voting System operates, from user registration to result generation. The workflow ensures a structured and secure election process.
+
+\section{User Registration and Verification}
+The registration process is designed to ensure that only legitimate students can access the system:
+\begin{enumerate}
+    \item A student initiates registration by entering their official college email address.
+    \item The system generates a One-Time Password (OTP) and sends it to the provided email via SMTP.
+    \item The student enters the OTP to verify their identity.
+    \item Upon successful verification, the student completes registration by providing necessary details such as name and password.
+    \item The system automatically extracts the user’s batch and department from the email prefix/domain to ensure eligibility for future events.
+\end{enumerate}
+
+\section{User Login}
+The login workflow handles session management and security:
+\begin{enumerate}
+    \item The registered user logs in using their email and password.
+    \item The system validates credentials against the hashed passwords in the database.
+    \item Upon successful authentication, a JSON Web Token (JWT) is generated and stored securely in a client-side cookie.
+    \item This token is attached to all subsequent API requests for session persistence.
+\end{enumerate}
+
+\section{Election Creation}
+The Super Admin initializes the election lifecycle:
+\begin{itemize}
+    \item The Super Admin provides details: title, description, target department, batch, and phase dates.
+    \item The system validates the timeline (e.g., ensuring the Voting phase starts after the Application phase).
+    \item The election is stored, and the notification engine flags eligible users based on their department and batch.
+\end{itemize}
+
+\section{Candidate Application}
+During the application phase, the following steps occur:
+\begin{enumerate}
+    \item Eligible students access the "Apply as Candidate" portal.
+    \item The student submits a vision statement and profile details.
+    \item The system verifies the application deadline and user eligibility.
+    \item The application is saved with a \textit{Pending} status in the database.
+\end{enumerate}
+
+\section{Candidate Verification}
+In the verification phase, administrative oversight is applied:
+\begin{itemize}
+    \item Administrators review the list of pending candidate applications.
+    \item Each application is manually marked as \textbf{Approved} or \textbf{Rejected}.
+    \item Only approved candidates are dynamically rendered on the electronic ballot.
+\end{itemize}
+
+\section{Voting Process}
+The core functional workflow of the system:
+\begin{enumerate}
+    \item Eligible students access the active ballot during the defined voting phase.
+    \item The system displays all approved candidates with their vision statements.
+    \item The user selects a candidate and confirms the vote.
+    \item The system performs a final validation: checks if the user has already voted and if the phase is still active.
+    \item The vote is recorded as a secure transaction in the database.
+\end{enumerate}
+
+\section{Result Generation}
+Once the voting phase hits the "Closed" timestamp:
+\begin{itemize}
+    \item The system triggers a count of all unique vote entries.
+    \item Candidates are ranked, and vote percentages are calculated.
+    \item The system determines the winner(s) and makes the results visible to all users simultaneously.
+\end{itemize}
+
+\section{Notification Handling}
+Notifications act as the system's communication bridge:
+\begin{itemize}
+    \item Triggers occur during election creation or status updates.
+    \item Users can view a dedicated notification feed within their dashboard to stay informed of deadlines.
+\end{itemize}
+
+\section{Overall Workflow Summary}
+The system ensures a complete election lifecycle consisting of:
+\begin{itemize}
+    \item Registration and verification
+    \item Election creation
+    \item Candidate application and approval
+    \item Secure voting
+    \item Automatic result generation
+\end{itemize}
+This structured workflow guarantees transparency, fairness, and efficiency in the election process.

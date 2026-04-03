@@ -1,0 +1,44 @@
+\chapter{Requirement Analysis}
+
+\section{Software Requirement}
+The software requirements for the developed \textbf{VoteKhwopa Online Voting System} include the following technologies and tools:
+
+\begin{enumerate}
+    \item \textbf{Node.js} – Backend runtime environment used for building scalable server-side applications.
+    \item \textbf{Express.js} – Web framework for handling API requests and server routing.
+    \item \textbf{Next.js} – Frontend framework for building a responsive, server-side rendered user interface.
+    \item \textbf{TypeScript} – Strongly typed programming language used to improve code reliability and reduce runtime errors.
+    \item \textbf{PostgreSQL} – Relational database system used for secure and ACID-compliant data storage.
+    \item \textbf{Prisma ORM} – Database toolkit used for type-safe database queries and schema management.
+    \item \textbf{JWT (JSON Web Tokens)} – Used for secure authentication and session management.
+    \item \textbf{bcrypt} – Used for secure password hashing.
+    \item \textbf{Nodemailer} – Used for sending OTP-based email verification.
+    \item \textbf{Visual Studio Code} – Source code editor used for development.
+    \item \textbf{Git / GitHub} – Version control system for managing source code.
+    \item \textbf{Postman} – API testing and debugging tool.
+\end{enumerate}
+
+\section{Functional Requirement}
+The system must satisfy the following functional requirements for Students, Admins, and Super Admins:
+
+\begin{enumerate}
+    \item \textbf{User Authentication:} Students must register using a valid college email and verify their account using OTP before login.
+
+    \item \textbf{Secure Login:} The system must provide secure login using JWT-based authentication.
+
+    \item \textbf{Event Creation:} Super Admin can create and configure voting events with details such as department, batch, and deadlines.
+
+    \item \textbf{Candidate Application:} Eligible students can apply as candidates during the Application phase by submitting their vision and personal statement.
+
+    \item \textbf{Approval Workflow:} Admins can review candidate applications and either approve or reject them during the Verification phase.
+
+    \item \textbf{Voting Process:} Students can cast only one vote per election during the Voting phase.
+
+    \item \textbf{One-Vote Restriction:} The system must ensure that duplicate voting is not possible by validating vote records in the database.
+
+    \item \textbf{Phase Control System:} The election must follow a structured workflow: Application → Verification → Voting → Closed.
+
+    \item \textbf{Result Generation:} After the voting phase ends, results must be automatically calculated and displayed with vote counts, percentages, and winner declaration.
+
+    \item \textbf{Transparency:} Election results must be visible to all users after the voting phase is closed.
+\end{enumerate}

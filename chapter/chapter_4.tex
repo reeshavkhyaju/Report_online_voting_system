@@ -1,0 +1,26 @@
+\chapter{Methodology}
+
+The methodology followed for developing the \textbf{VoteKhwopa Online Voting System} is based on a structured software development approach, ensuring proper planning, implementation, testing, and deployment of the system.
+
+\begin{itemize}
+    \item \textbf{Requirement Analysis:} The system requirements were identified by analyzing the needs of student elections at Khwopa College of Engineering. Key user roles defined include Students (Voters/Candidates), Admins (Election Managers), and Super Admins (System Controllers). Functional requirements such as candidate applications, vote casting, and result generation were defined.
+
+    \item \textbf{System Design:} The system architecture was designed using a client-server model. The frontend is developed using \textbf{Next.js with TypeScript}, while the backend is implemented using \textbf{Node.js with Express}. The database design uses \textbf{PostgreSQL with Prisma ORM}. A phase-based election workflow (Application, Verification, Voting, Closed) was designed to control the election lifecycle.
+
+    \item \textbf{Module Development:}
+    \begin{itemize}
+        \item \textbf{Authentication Module:} Implements user registration with OTP verification, secure login using JWT, and password hashing using bcrypt.
+        
+        \item \textbf{Event Management Module:} Allows Super Admin to create, update, and manage election events with defined eligibility criteria such as department and batch.
+
+        \item \textbf{Candidacy Module:} Enables students to apply as candidates during the Application phase and allows Admins to approve or reject applications during the Verification phase.
+
+        \item \textbf{Voting Module:} Ensures that only eligible students can vote during the Voting phase. The system enforces a one-user-one-vote rule using database-level validation.
+
+        \item \textbf{Result Management Module:} Automatically calculates vote counts and displays results after the election is closed, including rankings, percentages, and winner determination.
+    \end{itemize}
+
+    \item \textbf{Testing:} The system was tested for functional correctness, security, and data integrity. Special focus was given to preventing duplicate voting, ensuring proper authentication, and validating phase transitions.
+
+    \item \textbf{Deployment:} The application is deployed using a client-server architecture where the frontend communicates with the backend via REST APIs. Proper environment configuration and security measures are applied to ensure safe and stable deployment.
+\end{itemize}

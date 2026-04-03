@@ -1,0 +1,42 @@
+\chapter{Introduction}
+\pagenumbering{arabic}
+
+\section{Background Introduction}
+With the rapid growth of digital technologies, traditional systems are increasingly being replaced by modern web-based solutions that offer improved efficiency, security, and accessibility. One such area is the election process, where conventional paper-based voting systems are still widely used in many institutions, including colleges.
+\newline
+At Khwopa College of Engineering, student elections are traditionally conducted using manual paper ballots. This method is time-consuming, prone to human error, and lacks transparency. Issues such as vote tampering, incorrect counting, and difficulty in managing voters across different departments and batches highlight the need for a more reliable solution.
+\newline
+To address these challenges, this project introduces \textbf{VoteKhwopa}, a web-based online voting system designed specifically for student elections. The system is built using \textbf{Next.js with TypeScript} for the frontend and \textbf{Node.js with Express} for the backend. Data is stored in a \textbf{PostgreSQL} database and managed using \textbf{Prisma ORM}. Authentication is implemented using \textbf{JWT (JSON Web Tokens)}, and passwords are securely hashed using \textbf{bcrypt}. Email verification is handled through an OTP-based system using Nodemailer.
+\newline
+The system ensures a secure, transparent, and efficient election process by digitizing all stages of voting, from candidate application to result publication.
+
+\section{Problem Definition}
+Traditional voting systems used in academic institutions suffer from several limitations. Manual voting is slow, requires significant human effort, and is vulnerable to manipulation and counting errors. Additionally, it is difficult to restrict voting to specific groups such as departments or batches, leading to potential misuse.
+\newline
+Students are often not properly informed about elections, and there is no centralized system to manage candidate applications, approvals, and voting. Furthermore, lack of transparency in vote counting reduces trust in the election process.
+\newline
+This project aims to solve these problems by developing a secure online voting platform that automates the entire election lifecycle. The system ensures that only eligible students can participate, prevents double voting, and provides accurate and instant result calculation.
+
+\section{Goals and Objectives}
+The main objectives of this project are:
+\begin{itemize}
+    \item To design and develop a secure online voting system for student elections.
+    \item To replace manual paper-based voting with a fully digital process.
+    \item To ensure that only eligible students can vote based on their department and batch.
+    \item To prevent duplicate voting through database-level validation.
+    \item To provide a transparent result system with vote counts and percentages.
+    \item To implement a phase-based election system (Application, Verification, Voting, Closed).
+    \item To ensure secure authentication using JWT and password hashing.
+\end{itemize}
+
+\section{Scope and Applications}
+The scope of this project is focused on student elections within Khwopa College of Engineering. The system provides a complete solution for managing elections digitally, including candidate applications, verification, voting, and result publication.
+\newline
+The system can be used to:
+\begin{itemize}
+    \item Conduct secure student elections within the college.
+    \item Allow students to participate in elections remotely using their college email.
+    \item Enable administrators to manage elections efficiently.
+    \item Provide transparency through automatic result generation.
+    \item Ensure data integrity and reliability using PostgreSQL.
+\end{itemize}

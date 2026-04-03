@@ -1,0 +1,145 @@
+\chapter*{Certificate of Approval}
+\pagenumbering{roman}
+\addcontentsline{toc}{section}{Certificate of Approval}
+    \begin{flushleft}
+    The undersigned hereby certifies that the fifth semester project entitled \textbf{"VoteKhwopa: Online Voting System"}, 
+    submitted by Aamod Baral, Reeshav Khyaju, Ritesh Shahi, and Dinkar Nagarkoti to the Department of Computer Engineering, 
+    has been carried out in partial fulfillment of the requirements for the degree of Bachelor of Engineering in Computer Engineering.
+    \end{flushleft}
+    The project was completed under proper supervision and within the time frame prescribed by the university syllabus. During the course of the project, the students demonstrated dedication, technical competence, and professional conduct. They were found to be hardworking, skilled, and capable of undertaking real-world software development tasks related to web application and system design.
+    
+\vspace{2cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    .............................................\\
+    \textbf{Er. Ramesh Prajapati}\\
+    (Project Supervisor)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    .............................................\\
+    \textbf{Er. Sunil Banmala}\\
+    (Project Supervisor)
+\end{minipage}
+
+\vspace{2.5cm} % Increased spacing between rows
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    .............................................\\
+    \textbf{Er. Suresh Shrestha}\\
+    (Instructor)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \raggedleft
+    .............................................\\
+    \textbf{Er. Dinesh Gothe}\\
+    Head of Department\\
+    Department of Computer Engineering, KhCE
+\end{minipage}
+
+\newpage
+
+
+
+
+
+\chapter*{Copyright}
+\addcontentsline{toc}{section}{Copyright}
+
+        \normalsize
+		The author has agreed that the library of Khwopa College of Engineering, Institute of Engineering, Tribhuvan University, may make this report freely available for inspection.
+        \newline
+        Furthermore, the author has agreed that permission for extensive copying of this project report for scholarly purposes may be granted by the supervisor who supervised the project work recorded herein, or in the absence of the supervisor, by the Head of the Department of Computer Engineering, Khwopa College of Engineering.
+        \newline
+        It is understood that due recognition shall be given to the author(s) of this report and to the Department of Computer Engineering, Khwopa College of Engineering, in any use of the material contained in this report.
+        \newline
+        Copying, publication, or other use of this report for financial gain without the prior approval of the Department and the written permission of the author(s) is strictly prohibited.
+        \newline
+        Requests for permission to copy or make any other use of material in this report, in whole or in part, should be addressed to:\\
+			\vspace{1cm} \\
+			Head of Department \\
+			Department of Computer Engineering\\
+			Khwopa College of Engineering\\
+			Liwali,\\
+			Bhaktapur, Nepal\\
+		\break
+
+
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{section}{Acknowledgement}
+    We would like to express our sincere gratitude to all those who contributed to the successful completion of this project.
+    \newline
+    We built the frontend using \textbf{Next.js} and \textbf{TypeScript}, which provides fast page loading, improved security, and better user experience through server-side rendering and optimized performance. On the backend, we used \textbf{Node.js} with \textbf{Express}, which offers high performance, scalability, and a structured architecture suitable for handling multiple concurrent requests efficiently.
+    \newline
+    We implemented authentication using \textbf{JWT (JSON Web Tokens)} along with \textbf{bcrypt} for secure password hashing and \textbf{OTP-based email verification} using Nodemailer, ensuring that only verified students with valid college emails can access the system.
+    \newline
+    We chose \textbf{PostgreSQL} as our database management system to ensure strong data integrity, reliability, and ACID-compliant transactions, guaranteeing that every vote is stored accurately and securely without any possibility of duplication or data loss.
+    \newline
+    Finally, we would like to extend our gratitude to the open-source community and various online technical resources that guided us throughout the development process. Their contributions helped us build a secure, scalable, and efficient online voting platform that is both user-friendly and reliable.
+\vspace{1.5cm}
+
+\begin{flushleft}
+    \begin{tabular}{ll}
+        \textbf{Aamod Baral} & (KCE080BCT025) \\
+        \textbf{Reeshav Khyaju} & (KCE080BCT028) \\
+        \textbf{Ritesh Shahi} & (KCE080BCT032) \\
+        \textbf{Dinkar Nagarkoti} & (KCE080BCT047)
+    \end{tabular}
+\end{flushleft}
+		
+\chapter*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+    This project presents a modern online voting system designed to ensure security, reliability, and scalability for student elections. The system is developed to replace traditional paper-based voting methods with a fully digital platform that improves transparency, efficiency, and accessibility.
+    \newline
+    The frontend is developed using \textbf{Next.js} with \textbf{TypeScript}, providing fast, server-side rendered pages along with improved performance and protection against common web vulnerabilities. The backend is built using \textbf{Node.js} with \textbf{Express}, enabling a scalable and efficient server-side architecture for handling election workflows such as candidate applications, voting, and result computation.    
+    \newline
+    Secure authentication is implemented using \textbf{JWT (JSON Web Tokens)} along with \textbf{bcrypt} for password hashing and an \textbf{OTP-based email verification system} using Nodemailer, ensuring that only verified students with valid college emails can participate in the system. The database is managed using \textbf{PostgreSQL} with \textbf{Prisma ORM}, ensuring ACID-compliant transactions that guarantee vote integrity and prevent data loss or duplication.  
+    \newline
+    The system provides a structured phase-based election workflow consisting of application, verification, voting, and result declaration stages. Overall, the platform delivers a secure, scalable, and transparent solution for online elections, making it a reliable alternative to traditional voting systems in academic institutions.   
+    \newline
+    \newline
+    \textbf{Keywords:} Online Voting System, VoteKhwopa, Next.js, Node.js, PostgreSQL, JWT Authentication, OTP Verification, Secure Voting, Web Application, Student Elections
+
+\newpage
+
+\tableofcontents
+\addcontentsline{toc}{section}{Contents}
+\newpage
+
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+\newpage
+
+\section*{List of Symbols and Abbreviations}
+\addcontentsline{toc}{section}{List of Symbols and Abbreviations}
+
+\begin{tabular}{ll}
+\textbf{Abbreviation} & \textbf{Full Form} \\
+API & Application Programming Interface \\
+ACID & Atomicity, Consistency, Isolation, Durability \\
+OTP & One-Time Password \\
+JWT & JSON Web Token \\
+RBAC & Role-Based Access Control \\
+ORM & Object-Relational Mapping \\
+UI & User Interface \\
+HTTP & HyperText Transfer Protocol \\
+HTTPS & HyperText Transfer Protocol Secure \\
+JSON & JavaScript Object Notation \\
+SQL & Structured Query Language \\
+DBMS & Database Management System \\
+CRUD & Create, Read, Update, Delete \\
+SSR & Server-Side Rendering \\
+REST & Representational State Transfer \\
+MFA & Multi-Factor Authentication \\
+SMTP & Simple Mail Transfer Protocol \\
+TTL & Time To Live \\
+ID & Identifier \\
+UI/UX & User Interface / User Experience \\
+\end{tabular}
+
+\newpage

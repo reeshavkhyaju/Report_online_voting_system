@@ -1,0 +1,15 @@
+\chapter{Literature Review}
+
+Online voting systems have gained significant attention in recent years due to the increasing need for secure, efficient, and transparent election processes. Traditional paper-based voting methods are often associated with challenges such as vote tampering, manual counting errors, lack of transparency, and limited accessibility. As a result, researchers and developers have proposed various digital voting solutions to address these limitations.
+\newline
+Several studies have explored the use of web-based voting systems to improve accessibility and efficiency. These systems allow users to cast their votes remotely using internet-enabled devices, reducing the need for physical presence at polling stations. However, early implementations faced concerns regarding security, authentication, and data integrity.
+\newline
+To enhance security, modern systems incorporate authentication mechanisms such as One-Time Password (OTP), biometric verification, and multi-factor authentication. Additionally, cryptographic techniques and secure protocols are used to ensure confidentiality and prevent unauthorized access. Many systems also implement role-based access control (RBAC) to restrict functionalities based on user roles such as voter, administrator, and supervisor.
+\newline
+Database management plays a crucial role in maintaining the integrity of voting systems. Relational databases such as PostgreSQL are widely used due to their support for \textit{ACID} (Atomicity, Consistency, Isolation, Durability) properties, which ensure that each vote is recorded accurately and consistently. The use of Object-Relational Mapping (ORM) tools further simplifies database interaction and reduces the likelihood of manual query errors.
+\newline
+Recent advancements in web technologies have enabled the development of scalable and high-performance voting platforms. Frameworks such as Next.js and backend technologies like Node.js provide efficient handling of concurrent users and real-time data processing. RESTful APIs are commonly used for communication between frontend and backend systems, ensuring a modular and maintainable architecture.
+\newline
+Despite these advancements, challenges such as ensuring voter anonymity, preventing double voting, and maintaining system reliability under high load remain critical considerations. Some studies have also explored blockchain-based voting systems to enhance transparency and immutability, although such solutions may introduce additional complexity and latency.
+\newline
+The proposed system, \textbf{VoteKhwopa}, builds upon these existing approaches by integrating secure authentication, role-based access control, automated election phases, and real-time result processing into a unified web-based platform. It aims to provide a practical and efficient solution tailored specifically for student elections at Khwopa College of Engineering.

@@ -1,0 +1,18 @@
+\chapter{Feasibility Study}
+
+\section{Technical Feasibility}
+The proposed system is highly feasible due to the selection of a modern, scalable, and well-supported technology stack suitable for developing secure web applications.
+
+\begin{itemize}
+    \item \textbf{High-Performance Frontend:} \textbf{Next.js} with \textbf{TypeScript} enables the development of a fast, responsive, and type-safe user interface. It ensures smooth performance for both students and administrators, even during peak voting periods when system traffic is high.
+
+    \item \textbf{Scalable Backend Architecture:} \textbf{Node.js} with \textbf{Express} provides an efficient and non-blocking server-side environment capable of handling multiple concurrent requests such as vote submissions, candidate applications, and event management.
+
+    \item \textbf{Reliable Database System:} \textbf{PostgreSQL}, combined with \textbf{Prisma ORM}, ensures strong data consistency and ACID-compliant transactions. This guarantees that all votes and election data are stored securely without duplication or loss, even during system failures.
+
+    \item \textbf{Secure Authentication System:} The system uses \textbf{JWT (JSON Web Tokens)} for session management and \textbf{bcrypt} for secure password hashing. Additionally, an \textbf{OTP-based email verification system} using Nodemailer ensures that only verified students with valid college email addresses can access the platform.
+
+    \item \textbf{Phase-Based Control System:} The election workflow is controlled through a structured phase system (Application, Verification, Voting, and Closed), ensuring proper sequencing and preventing unauthorized actions at incorrect stages.
+\end{itemize}
+\newline
+Since all the technologies used are widely adopted, well-documented, and actively maintained, the development and deployment of the system are practical, reliable, and low-risk.

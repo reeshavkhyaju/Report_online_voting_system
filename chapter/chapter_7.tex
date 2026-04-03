@@ -1,0 +1,83 @@
+\chapter{System Implementation}
+
+This chapter describes the technical implementation of the Online Voting System, including the technologies used, system architecture, database design, and communication between components.
+
+\section{Technology Stack}
+The system is developed using a modern full-stack web technology stack:
+
+\begin{description}
+    \item[Frontend:] Next.js (React Framework) with TypeScript
+    \item[Styling:] Tailwind CSS
+    \item[Backend:] Node.js with Express.js
+    \item[Database:] PostgreSQL
+    \item[ORM:] Prisma ORM
+    \item[Authentication:] JSON Web Token (JWT)
+    \item[Password Security:] bcrypt
+    \item[Email Service:] Nodemailer (for OTP verification)
+    \item[API Communication:] Axios (frontend to backend)
+\end{description}
+
+This combination ensures a scalable, secure, and high-performance web application.
+
+\section{System Architecture}
+The system follows a three-tier architecture:
+
+\begin{itemize}
+    \item \textbf{Presentation Layer (Frontend):} Built using Next.js, it provides an interactive user interface for students and administrators. It handles user input, displays data, and communicates with the backend via API calls.
+    \item \textbf{Application Layer (Backend):} Developed using Node.js and Express, it processes business logic such as authentication, voting rules, candidate approval, and phase management.
+    \item \textbf{Data Layer (Database):} PostgreSQL is used to store all system data, including users, events, candidates, votes, and notifications. Prisma ORM is used to interact with the database efficiently.
+\end{itemize}
+
+\section{Frontend Implementation}
+The frontend is implemented using Next.js with TypeScript, which provides:
+\begin{itemize}
+    \item Component-based UI development using React
+    \item File-based routing for page navigation
+    \item Server-side rendering for improved performance
+    \item Responsive and modern UI using Tailwind CSS
+\end{itemize}
+The frontend communicates with the backend using Axios to send HTTP requests and receive responses in JSON format.
+
+\section{Backend Implementation}
+The backend is developed using Node.js and Express.js, which handles:
+\begin{itemize}
+    \item User authentication and authorization
+    \item Election and candidate management
+    \item Vote processing and validation
+    \item Notification generation and API endpoint handling
+\end{itemize}
+RESTful APIs are used to perform operations such as registration, login, event creation, candidate approval, and voting.
+
+\section{Database Implementation}
+The system uses PostgreSQL as a relational database. The main tables include:
+\begin{itemize}
+    \item \textbf{User/Admin:} Stores credentials, roles, and demographic data (batch/department).
+    \item \textbf{Event:} Stores election details, dates, and current phases.
+    \item \textbf{Candidate:} Stores applications and approval status.
+    \item \textbf{Vote:} Stores voting records to ensure the "One User One Vote" constraint.
+    \item \textbf{Notification \& OTP:} Manages user alerts and email verification codes.
+\end{itemize}
+
+\section{API Communication}
+The frontend and backend communicate using REST APIs:
+\begin{itemize}
+    \item The frontend sends HTTP requests (GET, POST, PUT, DELETE).
+    \item The backend processes requests and returns JSON responses.
+    \item Authentication is handled using JWT tokens stored in secure cookies.
+\end{itemize}
+
+\section{Implementation of Key Functionalities}
+\subsection{User Registration and Authentication}
+Users register using their college email. An OTP is sent via email for verification, passwords are hashed using \texttt{bcrypt}, and a JWT token is generated upon successful login.
+
+\subsection{Election Management}
+The Super Admin creates and manages elections. Election phases (Application, Voting, etc.) are controlled automatically based on system timestamps.
+
+\subsection{Candidate Application and Approval}
+Students apply as candidates during the application phase. Admins review, then approve or reject applications through the dashboard.
+
+\subsection{Voting Mechanism}
+Users can vote only during the active voting phase. The system checks the database for existing records to ensure each user votes only once per election.
+
+\subsection{Result Generation}
+Results are calculated automatically after voting ends. Vote counts, percentages, and winners are displayed instantly in the results view.

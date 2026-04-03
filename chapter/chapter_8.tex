@@ -1,0 +1,47 @@
+\chapter{Security Mechanism}
+
+Security is a critical aspect of any online voting system. The proposed system implements multiple security mechanisms to ensure data integrity, user authenticity, and protection against unauthorized access.
+
+\section{User Authentication}
+The system uses secure authentication mechanisms to verify user identity:
+\begin{enumerate}
+    \item Users must register using their official college email address.
+    \item A One-Time Password (OTP) is sent to the registered email for verification.
+    \item Only after successful OTP verification can a user create an account.
+    \item During login, user credentials are validated before granting access.
+\end{enumerate}
+
+\section{Password Security}
+User passwords are not stored in plain text. They are hashed using the \texttt{bcrypt} algorithm with salting. This ensures that even if the database is compromised, the original passwords cannot be retrieved.
+
+\section{JSON Web Token (JWT) Authentication}
+After successful login, a JWT token is generated. The token contains essential user information and is securely stored as a cookie. Each API request requires a valid token for authentication, and unauthorized requests without valid tokens are automatically rejected.
+
+\section{Role-Based Access Control (RBAC)}
+The system enforces role-based access control to restrict functionalities based on administrative hierarchy:
+\begin{itemize}
+    \item \textbf{Students:} Can register, apply as candidates, and vote.
+    \item \textbf{Admins:} Can verify candidates and manage specific election events.
+    \item \textbf{Super Admin:} Has full control, including creating events and approving other admin accounts.
+\end{itemize}
+
+\section{One User One Vote Enforcement}
+The system ensures that each user can vote only once per election. Before recording a vote, the backend performs a check to see if a record already exists for that specific \texttt{UserID} and \texttt{EventID}. Duplicate voting attempts are rejected at the application layer.
+
+\section{Election Phase Control}
+The system enforces strict phases: \textit{Application, Verification, Voting,} and \textit{Closed}. Logic gates in the backend ensure users can only perform actions allowed within the current phase. For example, the voting API remains locked until the system clock hits the predefined start time for the Voting phase.
+
+\section{Eligibility Verification}
+Users are allowed to participate only in elections matching their department and batch. These attributes are automatically extracted or verified against the college email domain/prefix, preventing cross-departmental voting.
+
+\section{Secure Data Storage}
+All data is stored in a PostgreSQL database with \textit{ACID} (Atomicity, Consistency, Isolation, Durability) properties. This ensures transactions are handled securely to prevent data corruption, even in the event of a system crash during a write operation.
+
+\section{OTP Verification System}
+OTP codes are randomly generated and have a limited validity period (Time-to-Live). Each OTP is "burn-after-reading," meaning it can only be used once. Expired or invalid OTPs are rejected to prevent brute-force or replay attacks.
+
+\section{Protection Against Unauthorized Access}
+All protected routes (both frontend and backend) require middleware authentication. Admin accounts require manual or higher-level approval before they are granted access to the administrative dashboard, preventing rogue account creation.
+
+\section{Summary}
+The system integrates multiple layers of security, including authentication, authorization, data protection, and validation mechanisms. These measures ensure that the voting process is secure, transparent, and resistant to common vulnerabilities such as unauthorized access, data tampering, and duplicate voting.

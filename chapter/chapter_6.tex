@@ -1,0 +1,113 @@
+\chapter{System Design and Architecture}
+
+\section{Use Case Diagram}
+The Use Case Diagram defines the interactions between the two primary actors: the Admin and the Voter. The Admin manages the election lifecycle, while the Voter participates by applying for candidacy and casting votes.
+
+% Note: Upload your diagram image as 'usecase.png' to Overleaf
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{img/use case.png}
+    \caption{Use Case Diagram of the Online Voting System}
+\end{figure}
+
+\section{System Block Diagram}
+The system architecture follows a 3-tier model consisting of the Frontend (Next.js), the Backend (Node.js), and the Database (PostgreSQL).
+
+\begin{itemize}
+    \item \textbf{Frontend:} Built with \textbf{Next.js} and \textbf{TypeScript} for a secure and responsive user experience.
+    \item \textbf{Backend:} Developed with \textbf{Node.js} to handle the logic for event creation, candidate approval, and real-time vote processing.
+    \item \textbf{Database:} A \textbf{PostgreSQL} instance that stores all election-related data with ACID compliance to ensure transparency and security.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/online.png}
+    \caption{System Block Diagram}
+\end{figure}
+
+
+\section{ER Diagram}
+
+    The Entity-Relationship (ER) Diagram of the \textbf{VoteKhwopa Online Voting System} illustrates the core entities, their attributes, and the relationships required to manage a secure and efficient digital election process. The system is designed around multiple interconnected entities that ensure proper authentication, authorization, and data integrity.
+    \newline
+    The \textbf{User} entity represents all students participating in the system and stores essential information such as user ID, name, email, hashed password, batch, department, and verification status. This entity is fundamental for authentication and eligibility checking during elections.
+    \newline
+    The \textbf{Admin} entity is maintained separately to handle administrative operations. It includes attributes such as admin ID, username, password (hashed), role (ADMIN or SUPER\_ADMIN), and approval status. Super Admins have higher privileges, including creating elections and approving other admins.
+    \newline
+    The \textbf{Event} entity acts as the central component of the system, representing each election. It contains details such as title, description, allowed department and batch, candidate application deadline, voting start and end time, and current phase (APPLICATION, VERIFICATION, VOTING, CLOSED). Each event is managed by admins and controls the overall election lifecycle.
+    \newline
+    The \textbf{Candidate} entity establishes a relationship between Users and Events. A user can apply as a candidate in an event by submitting a vision and personal statement. Each candidate record includes a status (PENDING, APPROVED, or REJECTED), which is controlled by the admin during the verification phase. An event can have multiple candidates, while a user can only have one active candidacy at a time.
+    \newline
+    The \textbf{Vote} entity ensures the integrity of the election process by linking a user to a selected candidate within a specific event. It records vote details such as user ID, candidate ID, event ID, and timestamp. A unique constraint on \texttt{(user\_id, event\_id)} strictly enforces the ``one-student-one-vote'' rule, preventing duplicate voting.
+    \newline
+    Additionally, the \textbf{Notification} entity is used to inform users about new elections, updates, and results. It includes fields such as notification ID, user ID, title, message, and read status.
+    \newline
+    The \textbf{OTP} entity supports secure registration and email verification by storing the verification code, associated email, expiration time, and verification status.
+    \newline
+    Overall, the ER design ensures strong relationships between entities, maintains data consistency, and supports the secure and transparent functioning of the online voting system.
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=1\textwidth]{img/er-diagram.png}
+        \caption{ER Diagram}
+    \end{figure}
+
+\section{System Features}
+
+The proposed Online Voting System includes the following key features:
+
+\begin{itemize}
+    \item \textbf{Secure User Authentication:} Users must verify their identity using OTP-based email verification and login credentials.
+    
+    \item \textbf{Role-Based Access Control:} The system supports different user roles such as Student, Admin, and Super Admin, each with specific permissions.
+    
+    \item \textbf{One User One Vote:} Each user is allowed to cast only one vote per election, ensuring fairness and preventing duplicate voting.
+    
+    \item \textbf{Automated Election Phases:} The system automatically manages election phases (Application, Verification, Voting, Closed) based on predefined dates.
+    
+    \item \textbf{Candidate Management:} Students can apply as candidates, and admins can approve or reject applications.
+    
+    \item \textbf{Real-Time Result Processing:} Votes are counted automatically, and results are displayed instantly after the voting phase ends.
+    
+    \item \textbf{Notification System:} Users receive notifications about new elections and important updates.
+    
+    \item \textbf{Data Integrity and Security:} The system uses a relational database to ensure accurate and consistent data storage.
+    
+    \item \textbf{Eligibility Filtering:} Only students belonging to the specified department and batch can participate in a particular election.
+\end{itemize}
+
+\section{System Implementation}
+
+The VoteKhwopa system is implemented using a modern full-stack architecture.
+
+\begin{itemize}
+    \item \textbf{Frontend:} Developed using Next.js with TypeScript, providing a responsive and fast user interface with server-side rendering.
+    
+    \item \textbf{Backend:} Built with Node.js and Express, handling API requests, business logic, and authentication.
+    
+    \item \textbf{Database:} PostgreSQL is used along with Prisma ORM to manage relational data securely and efficiently.
+    
+    \item \textbf{Authentication:} JWT is used for session management, while bcrypt ensures secure password hashing. OTP-based email verification is implemented using Nodemailer.
+    
+    \item \textbf{API Communication:} RESTful APIs are used for communication between frontend and backend.
+\end{itemize}
+
+
+\section{System Workflow}
+
+The workflow of the VoteKhwopa system follows a structured process:
+
+\begin{itemize}
+    \item \textbf{User Registration:} Students register using their college email and verify their account using OTP.
+    
+    \item \textbf{Login:} Users log in using credentials, and a JWT token is generated for authentication.
+    
+    \item \textbf{Election Creation:} Super Admin creates an election with specific details such as department, batch, and deadlines.
+    
+    \item \textbf{Candidate Application:} Students apply as candidates by submitting their vision and personal statement.
+    
+    \item \textbf{Candidate Verification:} Admin reviews applications and approves or rejects candidates.
+    
+    \item \textbf{Voting Process:} Eligible students cast their vote during the voting phase. The system ensures one vote per user.
+    
+    \item \textbf{Result Generation:} After voting ends, results are automatically calculated and displayed.
+\end{itemize}

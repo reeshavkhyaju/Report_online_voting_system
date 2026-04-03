@@ -1,0 +1,13 @@
+\chapter{Actual Outcome}
+
+The developed system, \textbf{VoteKhwopa}, successfully delivers a fully functional web-based online voting platform for Khwopa College of Engineering. The application has been implemented as a full-stack system with a working frontend, backend API, and database integration, enabling real-time interaction between users and the system.
+\newline
+The system supports three types of users: Students, Admins, and Super Admin. Students can register using their official college email, verify their identity through OTP, and securely log in to the system. After authentication, they can browse available elections, apply as candidates, and cast their vote during the voting phase. The system enforces strict rules such as one vote per student per election and eligibility based on department and batch.
+\newline
+Administrators can log in to manage election-related activities, including reviewing candidate applications and approving or rejecting them during the verification phase. The Super Admin has additional privileges to create and manage election events, define timelines, control phases, and approve new admin accounts.
+\newline
+The system correctly implements the complete election lifecycle through four phases: APPLICATION, VERIFICATION, VOTING, and CLOSED. Phase transitions are handled automatically based on predefined dates, while also allowing manual advancement by authorized users. Only approved candidates are displayed during voting, and all votes are securely stored in the database.
+\newline
+After the voting phase ends, the system automatically calculates results, including total votes, percentage distribution, ranking of candidates, and winner determination. In the case of a tie, multiple winners are correctly identified and displayed. Voter turnout is also calculated to provide additional transparency.
+\newline
+Overall, the implemented system demonstrates a reliable, secure, and efficient solution for conducting student elections digitally. It eliminates manual processes, ensures data integrity, prevents fraudulent activities such as double voting, and provides instant and transparent results.
